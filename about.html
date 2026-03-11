@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>من نحن</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+transition:0.3s;
+}
+
+/* الهيدر */
+
+header{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+/* زر القائمة للموبايل */
+
+.menu-btn{
+display:none;
+position:absolute;
+top:20px;
+right:20px;
+background:none;
+border:none;
+color:white;
+font-size:28px;
+cursor:pointer;
+}
+
+/* القائمة */
+
+nav{
+background:#34495e;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:12px;
+font-weight:bold;
+display:inline-block;
+}
+
+/* القسم */
+
+.section{
+padding:50px;
+text-align:center;
+}
+
+/* صندوق المحتوى */
+
+.box{
+background:white;
+padding:30px;
+margin:auto;
+width:80%;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+line-height:1.8;
+transition:0.3s;
+text-align:right;
+}
+
+/* الفوتر */
+
+footer{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+color:white;
+}
+
+/* Dark Mode */
+
+.dark{
+background:#1e1e1e;
+color:white;
+}
+
+.dark .box,
+.dark footer{
+background:#2e2e2e;
+color:white;
+}
+
+/* Accessibility Panel */
+
+.access-panel{
+position:fixed;
+left:20px;
+top:40%;
+display:flex;
+flex-direction:column;
+gap:10px;
+z-index:999;
+}
+
+.access-panel button{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+background:#27ae60;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.access-panel button:hover{
+background:#2ecc71;
+transform:scale(1.1);
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.box{
+width:90%;
+}
+
+nav a{
+display:block;
+margin:8px 0;
+}
+
+/* اظهار زر القائمة */
+
+.menu-btn{
+display:block;
+}
+
+/* اخفاء القائمة */
+
+nav{
+display:none;
+flex-direction:column;
+}
+
+/* اظهارها عند الضغط */
+
+nav.show{
+display:flex;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1 id="titleText">Loving Homes</h1>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+</header>
+
+<nav>
+
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="packages.html">الحزم</a>
+<a href="gallery.html">معرض الصور</a>
+<a href="tips.html">نصائح العناية</a>
+<a href="faq.html">الأسئلة الشائعة</a>
+<a href="contact.html">اتصل بنا</a>
+<a href="booking.html">احجز الآن</a>
+
+</nav>
+
+<!-- لوحة الوصول -->
+
+<div class="access-panel">
+
+<button onclick="toggleTheme()">🌙</button>
+<button onclick="changeLanguage()">🌍</button>
+<button onclick="zoomIn()">➕</button>
+<button onclick="zoomOut()">➖</button>
+
+</div>
+
+<section class="section">
+
+<h2 id="pageTitle">من نحن</h2>
+
+<div class="box" id="contentBox">
+
+<p>
+فندق Loving Homes هو فندق فاخر لرعاية الكلاب.  
+نهدف إلى توفير بيئة آمنة ومريحة للكلاب أثناء غياب أصحابها.  
+نقدم خدمات مميزة تشمل العناية البيطرية والترفيه والمشي اليومي.
+</p>
+
+<h3>رسالتنا</h3>
+
+<p>تقديم أفضل رعاية ممكنة للكلاب مع الحفاظ على راحتهم وسلامتهم.</p>
+
+<h3>رؤيتنا</h3>
+
+<p>أن نكون من أفضل فنادق رعاية الحيوانات الأليفة في العالم.</p>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Loving Homes</p>
+</footer>
+
+<script>
+
+/* قائمة الهاتف */
+
+function toggleMenu(){
+document.querySelector("nav").classList.toggle("show");
+}
+
+/* Dark Mode */
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+/* تغيير اللغة */
+
+let lang="ar";
+
+function changeLanguage(){
+
+let title=document.getElementById("titleText");
+let page=document.getElementById("pageTitle");
+
+if(lang==="ar"){
+
+document.documentElement.setAttribute("dir","ltr");
+
+title.innerText="Loving Homes";
+page.innerText="About Us";
+
+document.getElementById("contentBox").innerHTML=`
+<p>
+Loving Homes is a luxury dog hotel.  
+We provide safe and comfortable care for dogs.
+</p>
+
+<h3>Mission</h3>
+<p>Provide the best possible care for dogs.</p>
+
+<h3>Vision</h3>
+<p>To be one of the best pet hotels in the world.</p>
+`;
+
+lang="en";
+
+}else{
+location.reload();
+}
+
+}
+
+/* التكبير والتصغير */
+
+let zoomLevel=100;
+
+function zoomIn(){
+zoomLevel+=10;
+document.body.style.zoom=zoomLevel+"%";
+}
+
+function zoomOut(){
+zoomLevel-=10;
+document.body.style.zoom=zoomLevel+"%";
+}
+
+</script>
+
+</body>
+</html>

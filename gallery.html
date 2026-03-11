@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض الصور</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#f4f4f4;
+  transition:0.3s;
+}
+/* الهيدر */
+header{
+  background:#2c3e50;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* زر القائمة */
+.menu-btn{
+display:none;
+font-size:26px;
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+position:absolute;
+right:20px;
+top:25px;
+}
+
+/* القائمة */
+nav{
+  background:#34495e;
+  padding:12px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:12px;
+  font-weight:bold;
+  display:inline-block;
+}
+
+/* القسم */
+.section{
+  padding:50px;
+  text-align:center;
+}
+
+/* Slider Gallery */
+.slider-container{
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.25);
+}
+
+.slider-track{
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slide{
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.slide img{
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow:0 0 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+/* أزرار */
+.slider-btn{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(39,174,96,0.8);
+  border:none;
+  color:white;
+  font-size:28px;
+  padding:12px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:0.3s;
+  z-index:10;
+}
+
+.slider-btn:hover{ background:#2ecc71; }
+
+.prev-btn{ left:15px; }
+
+.next-btn{ right:15px; }
+
+/* الفوتر */
+
+footer{
+  background:#2c3e50;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+
+/* Dark Mode */
+
+.dark{
+  background:#1e1e1e;
+  color:white;
+}
+
+.dark footer{
+  background:#2e2e2e;
+}
+
+/* Accessibility Panel */
+
+.access-panel{
+  position:fixed;
+  left:20px;
+  top:40%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:999;
+}
+
+.access-panel button{
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:50%;
+  background:#27ae60;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.access-panel button:hover{
+  background:#2ecc71;
+  transform:scale(1.1);
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.menu-btn{
+display:block;
+}
+
+nav{
+display:none;
+flex-direction:column;
+}
+
+nav.show{
+display:flex;
+}
+
+nav a{
+display:block;
+margin:10px;
+}
+
+.slide img{
+height:300px;
+}
+
+.slider-btn{
+font-size:22px;
+padding:10px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<h1 id="titleText">معرض الصور</h1>
+</header>
+
+<nav id="menu">
+
+<a href="index.html" class="nav-link">الرئيسية</a>
+<a href="about.html" class="nav-link">من نحن</a>
+<a href="services.html" class="nav-link">الخدمات</a>
+<a href="packages.html" class="nav-link">الحزم</a>
+<a href="gallery.html" class="nav-link">معرض الصور</a>
+<a href="tips.html" class="nav-link">نصائح العناية</a>
+<a href="faq.html" class="nav-link">الأسئلة الشائعة</a>
+<a href="contact.html" class="nav-link">اتصل بنا</a>
+<a href="booking.html" class="nav-link">احجز الآن</a>
+
+</nav>
+
+<div class="access-panel">
+<button onclick="toggleTheme()">🌙</button>
+<button onclick="changeLanguage()">🌍</button>
+<button onclick="zoomIn()">➕</button>
+<button onclick="zoomOut()">➖</button>
+</div>
+
+<section class="section">
+<h2 id="pageTitle">معرض الصور</h2>
+
+<div class="slider-container">
+
+<button class="slider-btn prev-btn" onclick="prevSlide()">&#10094;</button>
+
+<div class="slider-track">
+<div class="slide"><img src="image/aa1.jpg" alt="عناية بالكلاب"></div>
+<div class="slide"><img src="image/ca1.jpg" alt="نقل الكلاب"></div>
+<div class="slide"><img src="image/d.jpg" alt="غرف الكلاب"></div>
+<div class="slide"><img src="image/w1.jpg" alt="واجهة الفندق"></div>
+<div class="slide"><img src="image/aaa.jpg" alt="ساحة خارجية"></div>
+<div class="slide"><img src="image/c.jpg" alt="منطقة خارجية"></div>
+</div>
+
+<button class="slider-btn next-btn" onclick="nextSlide()">&#10095;</button>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Loving Homes</p>
+</footer>
+
+<script>
+
+/* القائمة */
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+// Dark Mode
+function toggleTheme(){ document.body.classList.toggle("dark"); }
+
+// Zoom
+let zoomLevel=100;
+
+function zoomIn(){ zoomLevel+=10; document.body.style.zoom=zoomLevel+"%"; }
+
+function zoomOut(){ zoomLevel-=10; document.body.style.zoom=zoomLevel+"%"; }
+
+// Slider
+
+const track = document.querySelector(".slider-track");
+
+track.style.direction = "ltr";
+
+const slideElems = document.querySelectorAll(".slide");
+
+let currentIndex = 0;
+
+function updateSlider(){
+track.style.transform=`translateX(-${currentIndex*100}%)`;
+}
+
+function nextSlide(){
+currentIndex=(currentIndex+1)%slideElems.length;
+updateSlider();
+}
+
+function prevSlide(){
+currentIndex=(currentIndex-1+slideElems.length)%slideElems.length;
+updateSlider();
+}
+
+setInterval(nextSlide, 4000);
+
+// Language Switch
+
+let lang="ar";
+
+function changeLanguage(){
+
+  const title=document.getElementById("titleText");
+  const page=document.getElementById("pageTitle");
+  const navLinks=document.querySelectorAll(".nav-link");
+  const slides=document.querySelectorAll(".slide img");
+
+  if(lang==="ar"){
+
+    document.documentElement.setAttribute("dir","ltr");
+
+    title.innerText="Photo Gallery";
+    page.innerText="Photo Gallery";
+
+    const enNav=["Home","About","Services","Packages","Gallery","Care Tips","FAQ","Contact","Book Now"];
+
+    navLinks.forEach((link,i)=> link.innerText=enNav[i]);
+
+    const enAlt=["Dog Grooming","Dog Transport","Dog Rooms","Hotel Front","Outdoor Yard","Outdoor Area"];
+
+    slides.forEach((img,i)=> img.alt=enAlt[i]);
+
+    lang="en";
+
+  } else {
+
+    document.documentElement.setAttribute("dir","rtl");
+
+    title.innerText="معرض الصور";
+    page.innerText="معرض الصور";
+
+    const arNav=["الرئيسية","من نحن","الخدمات","الحزم","معرض الصور","نصائح العناية","الأسئلة الشائعة","اتصل بنا","احجز الآن"];
+
+    navLinks.forEach((link,i)=> link.innerText=arNav[i]);
+
+    const arAlt=["عناية بالكلاب","نقل الكلاب","غرف الكلاب","واجهة الفندق","ساحة خارجية","منطقة خارجية"];
+
+    slides.forEach((img,i)=> img.alt=arAlt[i]);
+
+    lang="ar";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
